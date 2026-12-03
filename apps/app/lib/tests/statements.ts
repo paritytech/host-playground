@@ -11,14 +11,22 @@ import {
   toHexString,
 } from "./shared";
 
-/** A fresh unsigned statement carrying a timestamped payload. */
-function draftStatement() {
+/** Topic of every drafted statement, the default Topic A of the matchAny card. */
+const DRAFT_TOPIC = "host-playground:topic-a";
+
+/**
+ * A fresh unsigned statement carrying a timestamped payload and one topic.
+ *
+ * The statement store rejects a statement without topics with the reason
+ * `noTopics`, since polkadot-sdk#13904 and smoldot#3475.
+ */
+async function draftStatement() {
   return {
     proof: undefined,
     decryptionKey: undefined,
     expiry: createExpiryFromDuration(STATEMENT_TTL_SECS),
     channel: undefined,
-    topics: [],
+    topics: [await hashTopic(DRAFT_TOPIC)],
     data: toHexString(new TextEncoder().encode(`Statement: ${Date.now()}`)),
   };
 }
@@ -61,8 +69,9 @@ export const statementTests: TestDefinition[] = [
       const statementStore = await statements();
 
       try {
-        const proof =
-          await statementStore.createProofAuthorized(draftStatement());
+        const proof = await statementStore.createProofAuthorized(
+          await draftStatement(),
+        );
         return success(
           `Proof type: ${proof.tag}, sig: ${proofSignature(proof)}...`,
         );
@@ -79,7 +88,7 @@ export const statementTests: TestDefinition[] = [
     category: "statements",
     async run() {
       try {
-        const result = await createProofAuthorized(draftStatement());
+        const result = await createProofAuthorized(await draftStatement());
         if (!result.ok)
           return error(sdkErrorMessage(result.error), result.error);
         const proof = result.value;
@@ -99,7 +108,7 @@ export const statementTests: TestDefinition[] = [
     category: "statements",
     async run({ log }) {
       const statementStore = await statements();
-      const statement = draftStatement();
+      const statement = await draftStatement();
 
       try {
         log("Creating proof...");
