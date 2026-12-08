@@ -3,7 +3,6 @@ import { fromHex, toHex } from "polkadot-api/utils";
 import { withTrace } from "@/utils/with-trace";
 import type { TestDefinition } from "@/lib/types";
 import {
-  ASSETHUB_GENESIS_TO_PEOPLE_GENESIS,
   ensureSmartContractAllowance,
   error,
   findRegisteredRingVrfKeyHandle,
@@ -244,14 +243,13 @@ export const contractTests: TestDefinition[] = [
         // caller's H160 — so generate the proof over that exact address.
         const message = fromHex(deriveH160(account.publicKey));
 
-        const peopleGenesis = ASSETHUB_GENESIS_TO_PEOPLE_GENESIS[chain.genesis];
-        if (!peopleGenesis) {
+        if (!chain.peopleGenesis) {
           return error(
-            `No People chain known for ${chain.name} — the personhood rings live there.`,
+            `The host serves no People chain for ${chain.name}, where the personhood rings live.`,
           );
         }
 
-        const ring = personhoodRing(peopleGenesis);
+        const ring = personhoodRing(chain.peopleGenesis);
         const key = await findRegisteredRingVrfKeyHandle(
           provider,
           PRODUCT_ALIAS_RING_OWNER,

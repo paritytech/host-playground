@@ -18,7 +18,8 @@ import {
   SIDEBAR_GROUPS,
 } from "@/lib/categories";
 import { resolveTestArgs, testsByCategory } from "@/lib/tests";
-import { ACTIVE_CHAIN, type TestDefinition } from "@/lib/types";
+import { resolveActiveChain } from "@/lib/activeChain";
+import { ACTIVE_NETWORK, type TestDefinition } from "@/lib/types";
 import { cn, stringify } from "@/utils/logs";
 import { withTimeout } from "@/utils/with-timeout";
 import pkg from "@root/package.json";
@@ -45,20 +46,20 @@ function testMatchesQuery(test: TestDefinition, q: string): boolean {
 const CONNECTIONS = [
   {
     label: "AssetHub",
-    wsUrl: ACTIVE_CHAIN.wsUrl,
-    papiNetworkId: ACTIVE_CHAIN.papiNetworkId,
+    wsUrl: ACTIVE_NETWORK.wsUrl,
+    papiNetworkId: ACTIVE_NETWORK.papiNetworkId,
   },
-  ...(ACTIVE_CHAIN.peopleWsUrl || ACTIVE_CHAIN.peopleNetworkId
+  ...(ACTIVE_NETWORK.peopleWsUrl || ACTIVE_NETWORK.peopleNetworkId
     ? [
         {
           label: "People",
-          wsUrl: ACTIVE_CHAIN.peopleWsUrl,
-          papiNetworkId: ACTIVE_CHAIN.peopleNetworkId,
+          wsUrl: ACTIVE_NETWORK.peopleWsUrl,
+          papiNetworkId: ACTIVE_NETWORK.peopleNetworkId,
         },
       ]
     : []),
-  ...(ACTIVE_CHAIN.bulletinWsUrl
-    ? [{ label: "Bulletin", wsUrl: ACTIVE_CHAIN.bulletinWsUrl }]
+  ...(ACTIVE_NETWORK.bulletinWsUrl
+    ? [{ label: "Bulletin", wsUrl: ACTIVE_NETWORK.bulletinWsUrl }]
     : []),
 ];
 
@@ -149,7 +150,7 @@ export default function Home() {
       try {
         const result = await withTimeout(
           test.run({
-            chain: ACTIVE_CHAIN,
+            chain: await resolveActiveChain(),
             log: (message) => updateLog(logId, "pending", message),
             args: await resolveTestArgs(test, args),
             navigate,

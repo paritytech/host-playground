@@ -1,13 +1,17 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import type { TestContext } from "../types";
+import { NETWORKS, type TestContext } from "../types";
 import { accountTests } from "./accounts";
 import {
   accounts,
   findRegisteredRingVrfKeyHandle,
   PRODUCT_ALIAS_CONTEXT_SUFFIX,
-  PRODUCT_ALIAS_RING_LOCATION,
   PRODUCT_ALIAS_RING_OWNER,
 } from "./shared";
+
+const RING = {
+  chainId: "0x01",
+  junctions: [{ tag: "PalletInstance", value: 67 }],
+};
 
 vi.mock("./shared", () => ({
   accounts: vi.fn(),
@@ -18,11 +22,11 @@ vi.mock("./shared", () => ({
     details,
   }),
   PRODUCT_ALIAS_CONTEXT_SUFFIX: { tag: "Index", value: 0 },
-  PRODUCT_ALIAS_RING_LOCATION: {
-    chainId: "0x01",
-    junctions: [{ tag: "PalletInstance", value: 67 }],
-  },
   PRODUCT_ALIAS_RING_OWNER: "peopl.dot",
+  personhoodRing: (chainId: string) => ({
+    chainId,
+    junctions: [{ tag: "PalletInstance", value: 67 }],
+  }),
   sdkErrorMessage: (value: unknown) => String(value),
   getSelfDotNs: async () => "host-playground.dot",
   success: (message: string, details?: unknown) => ({
@@ -42,7 +46,12 @@ if (!aliasTest) {
 
 const context: TestContext = {
   args: {},
-  chain: {} as TestContext["chain"],
+  chain: {
+    ...NETWORKS.PREVIEWNET_ASSETHUB,
+    id: "PREVIEWNET_ASSETHUB",
+    genesis: "0x02",
+    peopleGenesis: "0x01",
+  },
   log: vi.fn(),
   navigate: vi.fn(),
 };
@@ -74,7 +83,7 @@ describe("accounts-provider-alias", () => {
     expect(findRegisteredRingVrfKeyHandle).toHaveBeenCalledWith(
       expect.anything(),
       PRODUCT_ALIAS_RING_OWNER,
-      PRODUCT_ALIAS_RING_LOCATION,
+      RING,
     );
     expect(getProductAccountAlias).toHaveBeenCalledWith(
       handle,
@@ -82,7 +91,7 @@ describe("accounts-provider-alias", () => {
         productId: "host-playground.dot",
         suffix: PRODUCT_ALIAS_CONTEXT_SUFFIX,
       },
-      PRODUCT_ALIAS_RING_LOCATION,
+      RING,
     );
   });
 });

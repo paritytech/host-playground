@@ -10,19 +10,12 @@
 import { test as base, expect } from "@playwright/test";
 import {
   createTestHostFixture,
-  PASEO_ASSET_HUB,
   type TestHost,
 } from "@parity/truapi-host/testing/playwright";
-import { NETWORKS } from "../apps/app/lib/types";
+import { PASEO } from "./fixtures";
 
 export const BOUND_PRODUCT_ID = "host-playground.dot";
 export const FOREIGN_PRODUCT_ID = "someone-else.dot";
-
-const PASEO = {
-  ...PASEO_ASSET_HUB,
-  genesisHash: NETWORKS.PASEO_ASSETHUBNEXTV2.genesis,
-  rpcUrl: NETWORKS.PASEO_ASSETHUBNEXTV2.wsUrl,
-};
 
 export const test = base.extend<{ testHost: TestHost }>(
   createTestHostFixture({

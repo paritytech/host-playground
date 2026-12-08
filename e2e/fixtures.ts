@@ -19,9 +19,11 @@ import { NETWORKS } from "../apps/app/lib/types";
 export const PRODUCT_URL = "http://localhost:5199";
 export const PRODUCT_ID = "localhost:5199";
 
+// The test host is the host here, so it names the chains it serves, as a real
+// host's stack does. The app reads these hashes back through getChainInfo.
+// Re-pin from `chain_getBlockHash(0)` after a Paseo reset.
 export const PASEO = {
   ...PASEO_ASSET_HUB,
-  genesisHash: NETWORKS.PASEO_ASSETHUBNEXTV2.genesis,
   rpcUrl: NETWORKS.PASEO_ASSETHUBNEXTV2.wsUrl,
 };
 
@@ -32,7 +34,8 @@ export const PASEO = {
 export const PASEO_BULLETIN = {
   id: "paseo-bulletin",
   name: "Paseo Bulletin",
-  genesisHash: NETWORKS.PASEO_ASSETHUBNEXTV2.bulletinGenesis,
+  genesisHash:
+    "0x8cfe6717dc4becfda2e13c488a1e2061ff2dfee96e7d031157f72d36716c0a22",
   rpcUrl: NETWORKS.PASEO_ASSETHUBNEXTV2.bulletinWsUrl,
   tokenSymbol: PASEO_ASSET_HUB.tokenSymbol,
   tokenDecimals: PASEO_ASSET_HUB.tokenDecimals,
@@ -44,7 +47,8 @@ export const PASEO_BULLETIN = {
 export const PASEO_PEOPLE = {
   id: "paseo-people",
   name: "Paseo People",
-  genesisHash: NETWORKS.PASEO_ASSETHUBNEXTV2.peopleGenesis,
+  genesisHash:
+    "0x4a2b5b737de1da59e209b0000a876ec2fa20035dc34fd292a848da32d255ad48",
   rpcUrl: NETWORKS.PASEO_ASSETHUBNEXTV2.peopleWsUrl,
   tokenSymbol: PASEO_ASSET_HUB.tokenSymbol,
   tokenDecimals: PASEO_ASSET_HUB.tokenDecimals,

@@ -204,10 +204,6 @@ export const PRODUCT_ALIAS_RING_OWNER =
 /** Context shared by the alias card and the ring-VRF proof card. Index 0 is the product default account. */
 export const PRODUCT_ALIAS_CONTEXT_SUFFIX = accountIndex(0);
 
-export const PRODUCT_ALIAS_RING_LOCATION = personhoodRing(
-  NETWORKS[ACTIVE_CHAIN_ID].peopleGenesis,
-);
-
 type RingVrfKeyResolution =
   { ok: true; handle: RingVrfKeyHandle } | { ok: false; result: TestResult };
 
@@ -241,31 +237,19 @@ export async function findRegisteredRingVrfKeyHandle(
       };
 }
 
-// People/Individuality chain descriptor per Asset Hub, for DotNS-identity
-// signing (app.wallet.signMessageWithDotNsIdentity). Paseo pairs with
-// paseo_individuality. Previewnet is absent until its descriptor and NETWORKS
-// agree on the live genesis, so the card reports that rather than signing on
-// the wrong chain.
-export const PASEO_NEXT_INDIVIDUALITY = {
-  ...paseo_individuality,
-  // Descriptors 0.12 carries the post-reset genesis, so this override matches it
-  // today. It keeps NETWORKS as the one value host routing reads.
-  genesis: NETWORKS.PASEO_ASSETHUBNEXTV2.peopleGenesis,
-} satisfies typeof paseo_individuality;
-export const PEOPLE_CHAIN_BY_HUB: Record<string, typeof paseo_individuality> = {
-  [NETWORKS.PASEO_ASSETHUBNEXTV2.genesis]: PASEO_NEXT_INDIVIDUALITY,
-};
-
-// The personhood rings live on the People chain, not the hub, so the ring
-// location passed to createRingVRFProof names the People chain genesis plus the
-// Members pallet and collection junctions.
-export const ASSETHUB_GENESIS_TO_PEOPLE_GENESIS: Record<string, `0x${string}`> =
-  {
-    [NETWORKS.PASEO_ASSETHUBNEXTV2.genesis]:
-      NETWORKS.PASEO_ASSETHUBNEXTV2.peopleGenesis,
-    [NETWORKS.PREVIEWNET_ASSETHUB.genesis]:
-      NETWORKS.PREVIEWNET_ASSETHUB.peopleGenesis,
-  };
+// People/Individuality chain descriptor for DotNS-identity signing
+// (app.wallet.signMessageWithDotNsIdentity), bound to the People chain the host
+// serves. Paseo pairs with paseo_individuality. Previewnet is absent until its
+// descriptor is checked against the live chain, so the card reports that rather
+// than signing on the wrong chain.
+export function peopleChainDescriptor(
+  chain: Pick<ChainConfig, "id" | "peopleGenesis">,
+): typeof paseo_individuality | undefined {
+  if (chain.id !== "PASEO_ASSETHUBNEXTV2" || !chain.peopleGenesis) {
+    return undefined;
+  }
+  return { ...paseo_individuality, genesis: chain.peopleGenesis };
+}
 
 export function toHexString(value: Uint8Array): `0x${string}` {
   return toHex(value) as `0x${string}`;

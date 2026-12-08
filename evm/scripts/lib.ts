@@ -19,7 +19,6 @@ export interface NetworkConfig {
   chainId: ChainId;
   ethRpc: string;
   wsUrl: string;
-  genesis: `0x${string}`;
   ss58Prefix: number;
   faucet: string;
 }
@@ -31,8 +30,6 @@ export const NETWORKS: Record<NetworkKey, NetworkConfig> = {
     chainId: "PASEO_ASSETHUBNEXTV2",
     ethRpc: "https://eth-rpc-paseo-next.polkadot.io",
     wsUrl: "wss://paseo-asset-hub-next-rpc.polkadot.io",
-    genesis:
-      "0x4349b00e54897e21196fd331015fc5be0f14e118beb0375ed2bb1793737bb57a",
     ss58Prefix: 0,
     faucet: "https://faucet.polkadot.io/?parachain=1500",
   },
@@ -41,8 +38,6 @@ export const NETWORKS: Record<NetworkKey, NetworkConfig> = {
     chainId: "PREVIEWNET_ASSETHUB",
     ethRpc: "https://previewnet.substrate.dev/eth-rpc",
     wsUrl: "wss://previewnet.substrate.dev/asset-hub",
-    genesis:
-      "0xf7d88e2e343e911c9a5c1a7e6ed53d06ef4cd73276fc3afff87062a1f6f90514",
     ss58Prefix: 0,
     faucet: "https://faucet.polkadot.io/",
   },

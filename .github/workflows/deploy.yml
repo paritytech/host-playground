@@ -43,7 +43,6 @@ jobs:
             {
               "env": "preview",
               "display-name": "Previewnet",
-              "genesis": "0xf7d88e2e343e911c9a5c1a7e6ed53d06ef4cd73276fc3afff87062a1f6f90514",
               "suffix": ".testnet",
               "shell": "testnet.li",
               "evm-network": "previewnet"
@@ -51,7 +50,6 @@ jobs:
             {
               "env": "paseo-next-v2",
               "display-name": "Paseo",
-              "genesis": "0x4349b00e54897e21196fd331015fc5be0f14e118beb0375ed2bb1793737bb57a",
               "suffix": ".paseo",
               "shell": "paseo.li",
               "evm-network": "paseo-next-v2"
@@ -99,7 +97,7 @@ jobs:
 
       - name: Build for ${{ matrix.target.env }}
         env:
-          NEXT_PUBLIC_NETWORK_GENESIS_HASH: ${{ matrix.target.genesis }}
+          NEXT_PUBLIC_NETWORK: ${{ matrix.target.evm-network }}
         run: yarn build
 
       - name: Compute build hash

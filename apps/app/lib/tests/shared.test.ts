@@ -1,31 +1,53 @@
 import { describe, expect, it } from "vitest";
+import { paseo_individuality } from "@parity/product-sdk-descriptors/paseo-individuality";
 import { ACTIVE_CHAIN_ID, NETWORKS } from "../types";
 import {
-  ASSETHUB_GENESIS_TO_PEOPLE_GENESIS,
-  PEOPLE_CHAIN_BY_HUB,
-  PRODUCT_ALIAS_RING_LOCATION,
+  peopleChainDescriptor,
+  personhoodRing,
   PRODUCT_ALIAS_RING_OWNER,
 } from "./shared";
 
-describe("People chain configuration", () => {
-  it("uses the configured People genesis for descriptors and ring locations", () => {
-    const paseo = NETWORKS.PASEO_ASSETHUBNEXTV2;
-    const preview = NETWORKS.PREVIEWNET_ASSETHUB;
+const HOST_PEOPLE_GENESIS = "0x01" as const;
 
-    expect(PEOPLE_CHAIN_BY_HUB[paseo.genesis]?.genesis).toBe(
-      paseo.peopleGenesis,
+describe("People chain configuration", () => {
+  it("binds the Paseo People descriptor to the genesis the host serves", () => {
+    const descriptor = peopleChainDescriptor({
+      id: "PASEO_ASSETHUBNEXTV2",
+      peopleGenesis: HOST_PEOPLE_GENESIS,
+    });
+
+    expect(descriptor).toEqual({
+      ...paseo_individuality,
+      genesis: HOST_PEOPLE_GENESIS,
+    });
+  });
+
+  it("has no People descriptor where the host serves no People chain", () => {
+    expect(
+      peopleChainDescriptor({ id: "PASEO_ASSETHUBNEXTV2" }),
+    ).toBeUndefined();
+  });
+
+  it("has no People descriptor on Previewnet", () => {
+    expect(
+      peopleChainDescriptor({
+        id: "PREVIEWNET_ASSETHUB",
+        peopleGenesis: HOST_PEOPLE_GENESIS,
+      }),
+    ).toBeUndefined();
+  });
+
+  it("names the host's People chain in the personhood ring", () => {
+    expect(personhoodRing(HOST_PEOPLE_GENESIS).chainId).toBe(
+      HOST_PEOPLE_GENESIS,
     );
-    expect(ASSETHUB_GENESIS_TO_PEOPLE_GENESIS[paseo.genesis]).toBe(
-      paseo.peopleGenesis,
+  });
+
+  it("uses each network's personhood ring owner", () => {
+    expect(NETWORKS.PASEO_ASSETHUBNEXTV2.personhoodRingOwner).toBe(
+      "peopl.paseo",
     );
-    expect(ASSETHUB_GENESIS_TO_PEOPLE_GENESIS[preview.genesis]).toBe(
-      preview.peopleGenesis,
-    );
-    expect(paseo.personhoodRingOwner).toBe("peopl.paseo");
-    expect(preview.personhoodRingOwner).toBe("peopl.dot");
-    expect(PRODUCT_ALIAS_RING_LOCATION.chainId).toBe(
-      NETWORKS[ACTIVE_CHAIN_ID].peopleGenesis,
-    );
+    expect(NETWORKS.PREVIEWNET_ASSETHUB.personhoodRingOwner).toBe("peopl.dot");
     expect(PRODUCT_ALIAS_RING_OWNER).toBe(
       NETWORKS[ACTIVE_CHAIN_ID].personhoodRingOwner,
     );

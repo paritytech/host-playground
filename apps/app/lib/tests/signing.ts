@@ -6,7 +6,7 @@ import {
   accounts,
   error,
   getClient,
-  PEOPLE_CHAIN_BY_HUB,
+  peopleChainDescriptor,
   prepareSimpleStoreWrite,
   sdkErrorMessage,
   SIMPLE_STORE_ADDRESS,
@@ -62,8 +62,7 @@ export const signingTests: TestDefinition[] = [
     ],
     category: "signing",
     async run({ chain, log, args }) {
-      // Pick the People chain from the selected hub — no hardcoded descriptor.
-      const peopleChain = PEOPLE_CHAIN_BY_HUB[chain.genesis];
+      const peopleChain = peopleChainDescriptor(chain);
       if (!peopleChain) {
         return error(
           `No People-chain descriptor for ${chain.name} — DotNS identity signing is available on the Paseo hubs.`,
