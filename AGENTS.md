@@ -8,7 +8,7 @@ Host Playground is a Next.js app that exercises `@parity/product-sdk` inside the
 
 - `apps/app/` — the Next.js app, and the Next project root: `next.config.js`, `postcss.config.mjs`, `tsconfig.json`, and `public/` live here, and the static export lands in `apps/app/out`.
 - `apps/app/lib/tests/` — the heart of the project: one file per category, each entry defining one host-API test with its `run` function, and the UI renders them as cards. `index.ts` collects them into `testsByCategory`; `shared.ts` holds the helpers every category leans on (host accessors, `success`/`error`, the SimpleStore read/write plumbing, `watchTx`).
-- `apps/app/lib/types.ts` — shared types plus the `NETWORKS` network table (genesis hash, ws URL per network).
+- `apps/app/lib/types.ts` — shared types plus the `NETWORKS` network table (ws URLs, dotNS suffix and ring owner per network). Genesis hashes come from the host at runtime, through `resolveActiveChain` in `apps/app/lib/activeChain.ts`.
 - `apps/app/lib/categories.ts` — per-category title, description, icon, and the sidebar grouping/order.
 - `apps/worker/` — a service worker bundled separately with Vite (`apps/worker/vite.config.ts`) into `apps/app/out/worker`.
 - `evm/` — Foundry project for the `SimpleStore` contract that the on-network tests call.
@@ -52,7 +52,7 @@ Each command runs `forge build`, then deploys through `Revive.instantiate_with_c
 
 ## Codebase gotchas
 
-- **`evm/deployment.json` is keyed by `ChainId`**, one `{ "simpleStore": "0x…" }` per network. [shared.ts](apps/app/lib/tests/shared.ts) imports it at module load and picks the entry for `ACTIVE_CHAIN_ID`, so the address is fixed at build time by `NEXT_PUBLIC_NETWORK_GENESIS_HASH`. Anything that deploys must run before the build.
+- **`evm/deployment.json` is keyed by `ChainId`**, one `{ "simpleStore": "0x…" }` per network. [shared.ts](apps/app/lib/tests/shared.ts) imports it at module load and picks the entry for `ACTIVE_CHAIN_ID`, so the address is fixed at build time by `NEXT_PUBLIC_NETWORK` (`previewnet` or `paseo-next-v2`, as the evm scripts name them). Anything that deploys must run before the build.
 - **`evm/` is excluded from the root TypeScript build** (see [tsconfig.json](tsconfig.json)); the deploy scripts typecheck against their own [evm/scripts/tsconfig.json](evm/scripts/tsconfig.json).
 - **Two TypeScript projects.** The root [tsconfig.json](tsconfig.json) covers everything outside `apps/app`, and [apps/app/tsconfig.json](apps/app/tsconfig.json) covers the app, where `@/*` means `apps/app/*` and `@root/*` means the repo root. `yarn typecheck` runs both.
 - **`bulletin-deploy.config.ts` has to keep that exact filename.** The CLI finds it by walking up from the build dir looking for `bulletin-deploy.config.{ts,js,mjs}` and there is no flag to point it elsewhere. Rename the file and the deploy still uploads the app, then silently skips the manifest publish.
@@ -86,7 +86,8 @@ un-allowlistable and forces a prompt. Keep commands plain:
 |---|---|
 | A host-API test definition | [apps/app/lib/tests/](apps/app/lib/tests/), one file per category |
 | Helpers shared by the tests | [apps/app/lib/tests/shared.ts](apps/app/lib/tests/shared.ts) |
-| Network table (genesis, ws URL) | `NETWORKS` in [apps/app/lib/types.ts](apps/app/lib/types.ts) |
+| Network table (ws URL, suffix) | `NETWORKS` in [apps/app/lib/types.ts](apps/app/lib/types.ts) |
+| Genesis hashes the host serves | `resolveActiveChain` in [apps/app/lib/activeChain.ts](apps/app/lib/activeChain.ts) |
 | The demo contract the tests call | [evm/src/SimpleStore.sol](evm/src/SimpleStore.sol) |
 | Deployed contract address | [evm/deployment.json](evm/deployment.json) |
 | Contract deploy scripts | [evm/scripts/deploy.ts](evm/scripts/deploy.ts), [evm/scripts/lib.ts](evm/scripts/lib.ts) |

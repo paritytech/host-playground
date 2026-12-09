@@ -27,7 +27,7 @@
  *   - anything else                    → fall back to the prod identifier
  */
 import { getTruApi } from "@parity/product-sdk/host";
-import { ACTIVE_CHAIN } from "./types";
+import { ACTIVE_NETWORK } from "./types";
 
 export function hostPlaygroundFallback(suffix: string): string {
   return `host-playground.${suffix}`;
@@ -40,7 +40,7 @@ export function deriveSelfDotNs(input: {
   suffix?: string;
 }): string {
   const hostname = input.hostname.toLowerCase();
-  const suffix = input.suffix ?? ACTIVE_CHAIN.dotNsSuffix;
+  const suffix = input.suffix ?? ACTIVE_NETWORK.dotNsSuffix;
   if (input.protocol === "dot:") {
     return hostname;
   }
@@ -72,7 +72,7 @@ export function deriveSelfDotNs(input: {
 }
 
 function deriveSelfDotNsFromUrl(): string {
-  const suffix = ACTIVE_CHAIN.dotNsSuffix;
+  const suffix = ACTIVE_NETWORK.dotNsSuffix;
   if (typeof window === "undefined") return hostPlaygroundFallback(suffix);
   return deriveSelfDotNs({
     hostname: window.location.hostname,

@@ -2,9 +2,11 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { findRingVrfKeyHandle } from "@parity/product-sdk/host";
 import {
   findRegisteredRingVrfKeyHandle,
-  PRODUCT_ALIAS_RING_LOCATION,
+  personhoodRing,
   PRODUCT_ALIAS_RING_OWNER,
 } from "./shared";
+
+const RING = personhoodRing("0x01");
 
 vi.mock("@parity/product-sdk/host", () => ({
   findRingVrfKeyHandle: vi.fn(),
@@ -44,7 +46,7 @@ describe("findRegisteredRingVrfKeyHandle", () => {
     const result = await findRegisteredRingVrfKeyHandle(
       provider as never,
       PRODUCT_ALIAS_RING_OWNER,
-      PRODUCT_ALIAS_RING_LOCATION,
+      RING,
     );
 
     expect(result).toEqual({ ok: true, handle });
@@ -65,7 +67,7 @@ describe("findRegisteredRingVrfKeyHandle", () => {
     const result = await findRegisteredRingVrfKeyHandle(
       provider as never,
       PRODUCT_ALIAS_RING_OWNER,
-      PRODUCT_ALIAS_RING_LOCATION,
+      RING,
     );
 
     expect(result).toMatchObject({

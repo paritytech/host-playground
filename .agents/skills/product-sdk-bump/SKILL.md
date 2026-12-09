@@ -128,8 +128,9 @@ test card). Historical breaking changes to expect:
   delegates to the host (it selects the member key); the member key is derived
   from the user's private seed, so the app can't build it. Errors surface as the
   host `CreateProofErr` (`RingNotFound` = no ring on the requested chain).
-- **Stale testnet genesis.** Testnets reset; the hardcoded genesis hashes in
-  `NETWORKS` ([src/lib/types.ts](src/lib/types.ts)) go stale (Previewnet did). If the
-  host reports "does not serve chain 0x…", verify against the live RPC before
-  assuming a host problem:
+- **Stale testnet genesis.** Testnets reset. The app takes its genesis hashes
+  from the host (`resolveActiveChain` in
+  [apps/app/lib/activeChain.ts](apps/app/lib/activeChain.ts)), so a stale hash
+  lives in the host's stack or in the e2e fixtures' test host, not in the app. If
+  the host reports "does not serve chain 0x…", verify against the live RPC:
   `curl -s -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"chain_getBlockHash","params":[0]}' <https-rpc>`.

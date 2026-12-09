@@ -8,20 +8,12 @@ vi.mock("@parity/product-sdk/host", async (importOriginal) => ({
   requestResourceAllocation,
 }));
 
-import { PASEO_NEXT_INDIVIDUALITY, runResourceAllocation } from "./shared";
+import { runResourceAllocation } from "./shared";
 
 const smartContract = {
   tag: "SmartContractAllowance" as const,
   value: { tag: "Index" as const, value: 0 },
 };
-
-describe("People chain descriptor", () => {
-  it("binds Paseo Next to the current People chain genesis", () => {
-    expect(PASEO_NEXT_INDIVIDUALITY.genesis).toBe(
-      "0x4a2b5b737de1da59e209b0000a876ec2fa20035dc34fd292a848da32d255ad48",
-    );
-  });
-});
 
 describe("resource allocation outcomes", () => {
   beforeEach(() => {

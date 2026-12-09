@@ -5,8 +5,8 @@ import {
   error,
   findRegisteredRingVrfKeyHandle,
   PRODUCT_ALIAS_CONTEXT_SUFFIX,
-  PRODUCT_ALIAS_RING_LOCATION,
   PRODUCT_ALIAS_RING_OWNER,
+  personhoodRing,
   sdkErrorMessage,
   getSelfDotNs,
   success,
@@ -71,12 +71,18 @@ export const accountTests: TestDefinition[] = [
       "Selects the personhood product's registered People Lite key and gets this product's contextual alias",
     api: "accountsProvider.listRingVrfKeys(owner) → getProductAccountAlias(keyHandle, context, ringLocation)",
     category: "accounts",
-    async run() {
+    async run({ chain }) {
+      if (!chain.peopleGenesis) {
+        return error(
+          `The host serves no People chain for ${chain.name}, where the personhood rings live.`,
+        );
+      }
+      const ring = personhoodRing(chain.peopleGenesis);
       const accountsProvider = await accounts();
       const key = await findRegisteredRingVrfKeyHandle(
         accountsProvider,
         PRODUCT_ALIAS_RING_OWNER,
-        PRODUCT_ALIAS_RING_LOCATION,
+        ring,
       );
       if (!key.ok) return key.result;
       const result = await accountsProvider.getProductAccountAlias(
@@ -85,7 +91,7 @@ export const accountTests: TestDefinition[] = [
           productId: await getSelfDotNs(),
           suffix: PRODUCT_ALIAS_CONTEXT_SUFFIX,
         },
-        PRODUCT_ALIAS_RING_LOCATION,
+        ring,
       );
 
       return result.match(
