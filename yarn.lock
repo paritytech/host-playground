@@ -881,44 +881,44 @@
     "@noble/hashes" "^2.2.0"
     "@polkadot-api/substrate-bindings" "^0.21.2"
 
-"@parity/product-sdk-chain-client@0.13.11":
-  version "0.13.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-chain-client/-/product-sdk-chain-client-0.13.11.tgz#226917bdb2499a15a0398d0de90a7c9136eb6475"
-  integrity sha512-NCrKePcmH6d2GhACeFOXRGU/fjVNfEjErVwwG/sG/n3LN9K6hX46vCMOKSwJ0hVrdAvFvRC0DSTKK0l9nnP+gg==
+"@parity/product-sdk-chain-client@0.13.12":
+  version "0.13.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-chain-client/-/product-sdk-chain-client-0.13.12.tgz#92c21106ac37b5d29d3269967e6861612cf445a6"
+  integrity sha512-qJcacjcMc+RRybd+SoavNRy/Tm+NNwAkyESCvW+hkgPe71Jf2rtAeYBLE3Otw1z3gKgmEp4DT8Pr3vpC8G1pIw==
   dependencies:
     "@parity/product-sdk-descriptors" "0.14.0"
-    "@parity/product-sdk-host" "0.35.0"
+    "@parity/product-sdk-host" "0.36.0"
     "@parity/product-sdk-logger" "0.1.2"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-cloud-storage@0.13.11":
-  version "0.13.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-cloud-storage/-/product-sdk-cloud-storage-0.13.11.tgz#21bd43be8f12740033fab88ba52e8cd3823c84bc"
-  integrity sha512-OsHNzKvnSRt2xK2MWRx7OItkB7A1eN/93md5LmX+IfofLEYz3nXxrsFboq7Y0GyT3ZHfcI4Didlg4qS/hja9qw==
+"@parity/product-sdk-cloud-storage@0.13.12":
+  version "0.13.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-cloud-storage/-/product-sdk-cloud-storage-0.13.12.tgz#06eac80e8223d74a48c6ee254795eae58cb04b43"
+  integrity sha512-HQ6pac5kxdtXw7JyFlwUDoQmXTpNcq5nqFxnb6TuwiHLvXX5j9Lm2dQYqSHgFRz3i2LO+a5puwjBrg8gzi35Rg==
   dependencies:
     "@parity/bulletin-sdk" "^0.5.0"
-    "@parity/product-sdk-chain-client" "0.13.11"
+    "@parity/product-sdk-chain-client" "0.13.12"
     "@parity/product-sdk-descriptors" "0.14.0"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-host" "0.35.0"
+    "@parity/product-sdk-host" "0.36.0"
     "@parity/product-sdk-logger" "0.1.2"
-    "@parity/product-sdk-tx" "0.5.11"
+    "@parity/product-sdk-tx" "0.5.12"
     "@parity/result" "0.2.0"
     "@polkadot-api/signers-common" "^0.4.0"
     multiformats "^14.0.0"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-contracts@0.11.11":
-  version "0.11.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-contracts/-/product-sdk-contracts-0.11.11.tgz#01df415efb51b336b481a0bf0b2b8c22e6c2a953"
-  integrity sha512-TLIfLj+FYwbWOX/vkY5k/OKeIeivs+7lNSwKbgwV6iXgUEpdOncaqCpXde5xpNkQdxVOMYfitlO/0/uQWSB3gw==
+"@parity/product-sdk-contracts@0.11.12":
+  version "0.11.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-contracts/-/product-sdk-contracts-0.11.12.tgz#c3ab6465b97d42fbd8795d395946def1f9d727b3"
+  integrity sha512-cfSHt/HzUY9u69TDz9LhlyJ/+8xfWM4UWxPqRJ1ZD1L9Zsw1/nxpCcGTYlrxPft44D+xbIiSfXmmBwrNoakUhA==
   dependencies:
     "@parity/product-sdk-address" "0.3.1"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-keys" "0.5.11"
+    "@parity/product-sdk-keys" "0.5.12"
     "@parity/product-sdk-logger" "0.1.2"
-    "@parity/product-sdk-signer" "0.17.11"
-    "@parity/product-sdk-tx" "0.5.11"
+    "@parity/product-sdk-signer" "0.17.12"
+    "@parity/product-sdk-tx" "0.5.12"
     "@parity/result" "0.2.0"
     "@polkadot-api/signers-common" "^0.4.0"
     "@polkadot-labs/hdkd-helpers" "^0.0.30"
@@ -947,15 +947,15 @@
   resolved "https://registry.yarnpkg.com/@parity/product-sdk-errors/-/product-sdk-errors-0.2.0.tgz#7087c53482b82a04a286721e1fc2b4237ddc558b"
   integrity sha512-2rvJV0iJyNAxSjm+RHcoch3GRGYgfMDd2wCha+LmykIDZ06oUfFo+wY6Jf8z56ZMMqHvBvDO1ZNrstVgUZxlEQ==
 
-"@parity/product-sdk-host@0.35.0":
-  version "0.35.0"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-host/-/product-sdk-host-0.35.0.tgz#ebe997cd89434a07b8a3bd30ea42df26c6e86516"
-  integrity sha512-+EWbSEohLb9I+5Qk9rwpm1S6AeGSyj6UD2mZjzKy1vmMXDKpzlV+3EQRr4ZowYtQYU9ogRvkMvG645VK5kHF9g==
+"@parity/product-sdk-host@0.36.0":
+  version "0.36.0"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-host/-/product-sdk-host-0.36.0.tgz#f9b1f2234b251250ea7953e7a11e0caffd9172cd"
+  integrity sha512-uu43P9C85vRFn8e1/QrP8QlU8Gq7V9gcEwLwvvXsfh3NUXED9zTieGR9htdkpqcBNSxh1yvdF1EtaLsstZHrsg==
   dependencies:
     "@parity/product-sdk-errors" "0.2.0"
     "@parity/product-sdk-logger" "0.1.2"
     "@parity/result" "0.2.0"
-    "@parity/truapi" "^0.32.0"
+    "@parity/truapi" "^0.33.0"
     "@polkadot-api/json-rpc-provider" "^0.2.0"
     "@polkadot-api/signers-common" "^0.4.0"
     "@polkadot-api/substrate-bindings" "^0.21.2"
@@ -963,15 +963,15 @@
     neverthrow "^8.2.0"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-individuality@0.11.8":
-  version "0.11.8"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-individuality/-/product-sdk-individuality-0.11.8.tgz#1bcdc538f4ff43e15a55b31fbec53559222e94b3"
-  integrity sha512-L8kEmYltqFxMq816yIvVUYVq0hngVbVuswpNkTzn8tkl8lU2PAVngKw4q93v2wp6ltBi42ErPbrth+K17SqCGg==
+"@parity/product-sdk-individuality@0.11.9":
+  version "0.11.9"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-individuality/-/product-sdk-individuality-0.11.9.tgz#8ab80a60921b2d43b12d2ae82e80d8c0d0ac4df9"
+  integrity sha512-ByAxzPI2gJe7wRWZ3i0J7BG7e3fvhPylNBPbZXmkNsR4k63+j6dpDxmmTNu/JihG8LMc+7bqhwxrTZHHpNyKrA==
   dependencies:
     "@noble/curves" "^2.2.0"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-host" "0.35.0"
-    "@parity/product-sdk-tx" "0.5.11"
+    "@parity/product-sdk-host" "0.36.0"
+    "@parity/product-sdk-tx" "0.5.12"
     "@parity/product-sdk-utils" "0.2.1"
     "@parity/result" "0.2.0"
     "@polkadot-api/metadata-builders" "^0.15.2"
@@ -982,14 +982,14 @@
     "@scure/sr25519" "^2.2.0"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-keys@0.5.11":
-  version "0.5.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-keys/-/product-sdk-keys-0.5.11.tgz#aaa991b33523aa9350460d84a586d259dce5bf9c"
-  integrity sha512-IQ9OlfRR/Hr0w0x4IEc6yYPph2+cCmUTk/xL3PX8iqPDzYRHg+jJj8yI+GB4Idhlw2uPJrJuKLOa7yDapxgskw==
+"@parity/product-sdk-keys@0.5.12":
+  version "0.5.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-keys/-/product-sdk-keys-0.5.12.tgz#084b9659ae7cdbb77f65d16278140b100cafacf1"
+  integrity sha512-5vyBmGka8OUlthnUyFezIl6D1fh5WniANipMEXka04C1vKVryYFW+CKa6NArPhTuOpUfp2nDlUfp713SZHsNTg==
   dependencies:
     "@parity/product-sdk-address" "0.3.1"
     "@parity/product-sdk-crypto" "0.1.1"
-    "@parity/product-sdk-local-storage" "0.3.27"
+    "@parity/product-sdk-local-storage" "0.3.28"
     "@parity/product-sdk-utils" "0.2.1"
     "@polkadot-api/signers-common" "^0.4.0"
     "@polkadot-labs/hdkd" "^0.0.28"
@@ -997,12 +997,12 @@
     "@scure/sr25519" "^2.2.0"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-local-storage@0.3.27":
-  version "0.3.27"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-local-storage/-/product-sdk-local-storage-0.3.27.tgz#e06af6d87082bbbbedbeed031e1d8781a3e157ed"
-  integrity sha512-cBjtLUoqKheDy+h+RXOqqAGuEOoB3MdTUDpq4SDmIUMDWbZqaRq0FW0r32rcLQNFtgffM55pdNXdOfFBzNzxxg==
+"@parity/product-sdk-local-storage@0.3.28":
+  version "0.3.28"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-local-storage/-/product-sdk-local-storage-0.3.28.tgz#9b74c93ad14ba69d2497586e3628ebdd2e7eb8cf"
+  integrity sha512-ZHDw6xzScJWO8aa5IfgrAz7rLpSaWYNsQhIykpW7P20H1vSAUFM+Atoxg7g9W9+RWW3Hr3fNNcT4SzUPKu4jeg==
   dependencies:
-    "@parity/product-sdk-host" "0.35.0"
+    "@parity/product-sdk-host" "0.36.0"
     "@parity/product-sdk-logger" "0.1.2"
 
 "@parity/product-sdk-logger@0.1.2":
@@ -1019,45 +1019,45 @@
     "@parity/product-sdk-utils" "0.2.1"
     "@parity/result" "0.2.0"
 
-"@parity/product-sdk-renderer@0.13.0":
-  version "0.13.0"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-renderer/-/product-sdk-renderer-0.13.0.tgz#d7035d83dbaf36e57bee09a54586cf605c00cd53"
-  integrity sha512-j5OGvLNAR0700Ae4hMeR74fnpMQgiVIGaWXFxb/cqhxQpmCQp+P2VO9SnnCl8Iwd1FDmkRSnbNazaeiN1P+3Lg==
+"@parity/product-sdk-renderer@0.14.0":
+  version "0.14.0"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-renderer/-/product-sdk-renderer-0.14.0.tgz#cc825163464cf98f153476a5e6ce4083a7146391"
+  integrity sha512-fgAtRSp1sG7NcPrqnFwgJkVY8jy45Auppc/+z8xBfIAZY8cuiSb9fAWEiYNiqaRX3aSQdQyuPvpXNqMAYny0MQ==
   dependencies:
-    "@parity/truapi" "^0.32.0"
+    "@parity/truapi" "^0.33.0"
 
-"@parity/product-sdk-reputation@0.1.4":
-  version "0.1.4"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-reputation/-/product-sdk-reputation-0.1.4.tgz#686d64eb1802e60abd580cac63f101e9716bdbb2"
-  integrity sha512-AxOJ6VA32VaRjHTCb0r6vqILffLz+HJzom7Hn1kRzDej9yBH7Sjv1hPYXXs6d7fHBScBs72Cn9vXsfiVEYo7pQ==
+"@parity/product-sdk-reputation@0.1.5":
+  version "0.1.5"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-reputation/-/product-sdk-reputation-0.1.5.tgz#8404776a518e9652fe9539edd9b2380ae8d6b680"
+  integrity sha512-StOgK3VhTShgWxIoRtMnnOIo5UVcj2L+yTm9jg0qF7oECNk1sBlsBybuWDJBvJggSQmvIjkYoqbIlQz7wysqoQ==
   dependencies:
-    "@parity/product-sdk-contracts" "0.11.11"
+    "@parity/product-sdk-contracts" "0.11.12"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-tx" "0.5.11"
+    "@parity/product-sdk-tx" "0.5.12"
     "@parity/result" "0.2.0"
     viem "^2.52.0"
 
-"@parity/product-sdk-signer@0.17.11":
-  version "0.17.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-signer/-/product-sdk-signer-0.17.11.tgz#3cc1cac839630726d84f9181ae9c01ca13328dad"
-  integrity sha512-x586JcQKxiqHgpTXAJAhNsiJFGJkePwWcndeEXM/JD06MwD3L1qLevNG5HGw4jckpiSFI5q48CH1RkhQchsRVA==
+"@parity/product-sdk-signer@0.17.12":
+  version "0.17.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-signer/-/product-sdk-signer-0.17.12.tgz#4b4c4329fa02de4fcbd579b2421575d5c0e121fd"
+  integrity sha512-rHu8Z/1QtgTDTxhZQSsx5Vgth1Lj1Jru9quYhV7iqGvgqNrj8HojWds3mu4iwjoabt2FNNwtjBniznCyFu+1/Q==
   dependencies:
     "@parity/product-sdk-address" "0.3.1"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-host" "0.35.0"
-    "@parity/product-sdk-keys" "0.5.11"
+    "@parity/product-sdk-host" "0.36.0"
+    "@parity/product-sdk-keys" "0.5.12"
     "@parity/product-sdk-logger" "0.1.2"
     "@parity/result" "0.2.0"
     "@polkadot-api/signers-common" "^0.4.0"
     polkadot-api "^3.2.1"
 
-"@parity/product-sdk-tx@0.5.11":
-  version "0.5.11"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk-tx/-/product-sdk-tx-0.5.11.tgz#2dcf36b5e9ac792662656645cedf45011d32ec2c"
-  integrity sha512-uN+k7/ovCvSzvu/jx3BtcEi0ugFs08GF1iq793zuBKW8QTnBK+AVXyuoem1VTV6KerqoWweo/EKe8chRgAe+Pg==
+"@parity/product-sdk-tx@0.5.12":
+  version "0.5.12"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk-tx/-/product-sdk-tx-0.5.12.tgz#daff4996684f7d4ee1501f70bb712a82dcd4db8b"
+  integrity sha512-VZbdZGnvRSt8jvUY0IzVp1Y3y81a+LE5Gke7o5f2whWissj8HIJa3IIu/Ccr6deAdIAJ830MuauRibfSjt7D8g==
   dependencies:
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-keys" "0.5.11"
+    "@parity/product-sdk-keys" "0.5.12"
     "@parity/product-sdk-logger" "0.1.2"
     "@parity/result" "0.2.0"
     "@polkadot-api/signers-common" "^0.4.0"
@@ -1072,27 +1072,27 @@
     "@noble/hashes" "^2.2.0"
     "@parity/product-sdk-logger" "0.1.2"
 
-"@parity/product-sdk@0.46.0":
-  version "0.46.0"
-  resolved "https://registry.yarnpkg.com/@parity/product-sdk/-/product-sdk-0.46.0.tgz#98c2cb805fb5a071f34c1d7f2b9d48408d521215"
-  integrity sha512-ITA8tUFrHKUoDfHb3GgGFD0svp5O2jM1Dwh0yLaColPMBguVi9GjxOcLrQKWLC6mni0E6wkWGhPZSLjLhCuUxA==
+"@parity/product-sdk@0.47.0":
+  version "0.47.0"
+  resolved "https://registry.yarnpkg.com/@parity/product-sdk/-/product-sdk-0.47.0.tgz#eb5da1441df4d3bd90bcb4504489fc660164f50a"
+  integrity sha512-mXL0Od17eWMJNy+8gOrd5Zxvt43QGG6sU5PyV4T9+/4dyRCYaoG+nH8yvJ1X03nTT0Mc2OEfR/H3AU+DAjDoFQ==
   dependencies:
     "@parity/product-sdk-address" "0.3.1"
-    "@parity/product-sdk-chain-client" "0.13.11"
-    "@parity/product-sdk-cloud-storage" "0.13.11"
-    "@parity/product-sdk-contracts" "0.11.11"
+    "@parity/product-sdk-chain-client" "0.13.12"
+    "@parity/product-sdk-cloud-storage" "0.13.12"
+    "@parity/product-sdk-contracts" "0.11.12"
     "@parity/product-sdk-crypto" "0.1.1"
     "@parity/product-sdk-errors" "0.2.0"
-    "@parity/product-sdk-host" "0.35.0"
-    "@parity/product-sdk-individuality" "0.11.8"
-    "@parity/product-sdk-keys" "0.5.11"
-    "@parity/product-sdk-local-storage" "0.3.27"
+    "@parity/product-sdk-host" "0.36.0"
+    "@parity/product-sdk-individuality" "0.11.9"
+    "@parity/product-sdk-keys" "0.5.12"
+    "@parity/product-sdk-local-storage" "0.3.28"
     "@parity/product-sdk-logger" "0.1.2"
     "@parity/product-sdk-nfts" "0.5.0"
-    "@parity/product-sdk-renderer" "0.13.0"
-    "@parity/product-sdk-reputation" "0.1.4"
-    "@parity/product-sdk-signer" "0.17.11"
-    "@parity/product-sdk-tx" "0.5.11"
+    "@parity/product-sdk-renderer" "0.14.0"
+    "@parity/product-sdk-reputation" "0.1.5"
+    "@parity/product-sdk-signer" "0.17.12"
+    "@parity/product-sdk-tx" "0.5.12"
     "@parity/result" "0.2.0"
     polkadot-api "^3.2.1"
 
@@ -1101,19 +1101,19 @@
   resolved "https://registry.yarnpkg.com/@parity/result/-/result-0.2.0.tgz#cc9ea4cf876af7e06b504f66a3aabbfa408d7e22"
   integrity sha512-QCrhYPeVVaPIjnlsfBIk5GHPRqfuCjy6MjqKkoCP4kwS1LIo5YtJCSFeB5mGtvMG7hiaRNl4lHQcd5YqDfJ1tQ==
 
-"@parity/truapi-host@0.32.0":
-  version "0.32.0"
-  resolved "https://registry.yarnpkg.com/@parity/truapi-host/-/truapi-host-0.32.0.tgz#9a109c0f141e26efbf2a7556b946cc673ac99655"
-  integrity sha512-RBa/tiZp9vaTrH12+ZPmDz6IoKKUgPE03lyq36qVQYqEdXHhuVEL1cET0VvrhF2IrJQYSYVc9t6MvMshan8+Pg==
+"@parity/truapi-host@0.33.0":
+  version "0.33.0"
+  resolved "https://registry.yarnpkg.com/@parity/truapi-host/-/truapi-host-0.33.0.tgz#a5885dad6fac031dbbab9111ae301e548e2b3f81"
+  integrity sha512-uYBEtg7nJriKFOdsvKvqtVRnz2eOqvZmCokHpcBa53hlEKLlb0dvQ+ZzX+VRPFsuXgZv6sVbbOwD0IO+cc/MYA==
   dependencies:
     "@noble/hashes" "^2.2.0"
-    "@parity/truapi" "^0.32.0"
+    "@parity/truapi" "^0.33.0"
     neverthrow "^8.2.0"
 
-"@parity/truapi@^0.32.0":
-  version "0.32.0"
-  resolved "https://registry.yarnpkg.com/@parity/truapi/-/truapi-0.32.0.tgz#b792c0acbf4705fa890bcdb81cd5347d33230f96"
-  integrity sha512-OGdwkbezFqx3RGmOntEGsBjIs1xrArxCKt9h6Ebsbq8muPLEhGZr2UWTrrqcWk7lF3sfomYTpFT2QeveUecyzQ==
+"@parity/truapi@^0.33.0":
+  version "0.33.0"
+  resolved "https://registry.yarnpkg.com/@parity/truapi/-/truapi-0.33.0.tgz#9d815fecfa0675f2c39f45836ef6b2934cea31a2"
+  integrity sha512-0bzvzbliRWSZC53pXePoX605c0ys0kK8iFiT1yO7UYX/nOV/LRwsauJ1djIK7XvlqBafSyzxy66CZRrQBt953A==
   dependencies:
     "@noble/hashes" "^2.2.0"
     neverthrow "^8.2.0"
